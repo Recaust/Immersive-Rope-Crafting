@@ -1,93 +1,36 @@
-# Immersive Rope Crafting
-
-
-
-## Getting started
-
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://gitlab.com/ActualDio/immersive-rope-crafting.git
-git branch -M main
-git push -uf origin main
-```
-
-## Integrate with your tools
-
-- [ ] [Set up project integrations](https://gitlab.com/ActualDio/immersive-rope-crafting/-/settings/integrations)
-
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+<h2>You ever wanted to sit with your bros, braiding rope by the fire, talking about whatever? Well now you can!</h2>
+<h3>How to Start Braiding Rope:</h3>
+<p>This mod allows you to craft rope in world by first&nbsp;<strong>Shift Right-clicking</strong> a fiber source item onto a loose stone on the ground.</p>
+<h3>Fiber Sources:</h3>
+<p>Each fiber source has a specific amount of fiber they contribute to the rope. You can add fiber sources to an unfinished rope but&nbsp;<strong>Right-clicking</strong> the block with the item you want to add in your hand.&nbsp;The following are currently implemented fiber sources:</p>
+<ul>
+<li>dry grass =&gt; 2 fiber.</li>
+<li>thatch =&gt; 4 fiber.</li>
+<li>cattails =&gt; 10 fiber.</li>
+<li>wildvine =&gt; 15 fiber.</li>
+<li>flax fibers =&gt; 2 fiber.</li>
+<li>flax twine =&gt; 8 fiber.</li>
+</ul>
+<p>&nbsp;</p>
+<p>In total you need 32 fiber to make a single rope. The values are made so that crafting rope this way requires less materials than if crafted in the grid.</p>
+<p>This translates to the following amount per rope:</p>
+<ul>
+<li>16 dry grass</li>
+<li>8 thatch</li>
+<li>4 cattails</li>
+<li>2 wildvines</li>
+<li>16 flax fibers</li>
+<li>4 flax twine</li>
+</ul>
+<p>&nbsp;</p>
+<p>You can mix any kind of fiber onto the same rope, but adding an item with more fiber than is required to reach 32 fiber will waste the unused fiber.</p>
+<h3>Braiding the Rope:</h3>
+<p>To create a finished rope item, you must braid the rope on the ground. To do this, the unfinished rope must have enough fiber to complete a step of braiding, and you must <strong>Right-click</strong> with an empty hand and with nothing in your offhand.&nbsp;</p>
+<p>By default a rope takes 16 braiding actions to be completed and each action takes 1 second. <strong>You can complete an action in half the time if you are sitting down.</strong></p>
+<p>You can change this in the config file located in&nbsp;<strong>ModConfig/ImmersiveRopeConfig.json</strong> to change the amount of seconds it takes to complete a braiding action <strong>("<span style="color: #000000;">secondsPerAction"</span></strong><strong>)</strong> and how many actions it takes to complete a rope item <strong>("<span style="color: #000000;">totalSectionsPerRope</span></strong><strong>").</strong> You can only choose from 32, 16, 8 and 4 actions per rope, or the default 16 is used instead. You also can't change the amount of seconds to a value larger than 10 seconds or else the default 1 second is used instead.</p>
+<p>There is also an option to disable grid recipes for crafting rope <strong>("<span style="color: #000000;">disableVannilaRopeRecipes</span></strong><strong>")</strong>, but this is not enabled by default.</p>
+<h3>Future Plans:</h3>
+<ol>
+<li>Adding an animation to the rope braiding action</li>
+<li>Adding compatibility with other mods and other fiber sources</li>
+</ol>
