@@ -1,0 +1,8 @@
+﻿[
+  {
+    "file": "game:blocktypes/stone/loosestones",
+    "path": "/behaviors",
+    "op": "addmerge",
+    "value": [ { "name": "immersiverope:RopeCraftingTool" } ]
+  }
+]

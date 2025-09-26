@@ -1,0 +1,13 @@
+{
+    "type": "code",
+    "modid": "immersiverope",
+    "name": "Immersive Rope Crafting",
+    "authors": [
+        "ActualDio"
+    ],
+    "description": "Allows more immersive, in-world rope crafting",
+    "version": "1.0.6",
+    "dependencies": {
+        "game": ""
+    }
+}

@@ -1,0 +1,17 @@
+﻿[
+  {
+    "file": "game:itemtypes/resource/rope",
+    "path": "/attributes",
+    "op": "addmerge",
+    "value": {
+      "handbook": {
+        "extraSections": [
+          {
+            "title": "immersiverope:manualropecrafting_title",
+            "text": "immersiverope:manualropecrafting_text"
+          }
+        ]
+      }
+    }
+  }
+]
