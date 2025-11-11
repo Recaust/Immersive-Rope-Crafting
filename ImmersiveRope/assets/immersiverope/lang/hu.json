@@ -1,0 +1,17 @@
+{
+  "immersiverope:blockhelp-unfinishedrope-addfiber": "Szálasanyag hozzáadása",
+  "immersiverope:blockhelp-unfinishedrope-addfiberx5": "Szálasanyag hozzáadása x5",
+  "immersiverope:blockhelp-loosestone-beginropecrafting": "Kötélfonás",
+  "immersiverope:blockhelp-unfinishedrope-braidrope": "Kötél fonása (ülve gyorsabb)",
+
+  "immersiverope:block-unfinishedrope-*": "Befejezetlen kötél",
+  "immersiverope:block-unfinishedrope-fiberamount": "Rendelkezésre álló szálasanyag: ",
+  "immersiverope:block-unfinishedrope-workdone": "Elvégzett munka: ",
+
+  "immersiverope:error-invalidfibersource": "Ez nem alkalmas szálasanyagnak!",
+  "immersiverope:error-notemptyhanded": "Kötélfonáshoz mindkét kéznek üresnek kell lennie!",
+  "immersiverope:error-notenoughfiber": "Nincs elég szálasanyag a kötélfonás folytatásához. Adj hozzá még!",
+
+  "immersiverope:manualropecrafting_title": "Immerzív kötélkészítés",
+  "immersiverope:manualropecrafting_text": "A világon belül fonva tudsz kötelet készíteni. Ehhez <hk>shift</hk> + <hk>rightmouse</hk>-bal kattints egy földön lévő kőre megfelelő szálasanyaggal a kezedben (vidd a kő fölé a kurzort a használható anyagok megtekintéséhez). Ezután üres jobb és bal kézzel, a <hk>rightmouse</hk>-ot nyomva tartva fonhatod a kötelet, amíg van elég szálasanyag a befezetlen kötélen. Elegendő fonás után elkészül egy darab kötéltekercs."
+}
