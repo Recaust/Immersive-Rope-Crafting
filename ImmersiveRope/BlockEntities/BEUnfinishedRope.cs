@@ -73,7 +73,10 @@ namespace ImmersiveRope.Content
                 selectedElements[Stage * fiberPerSection] = "rope_section" + (Stage * fiberPerSection) + "/frayed_end" + (Stage * fiberPerSection) + "/*";
                 ropeEnd = selectedElements[(Stage * fiberPerSection) - 1];
             }
-            ropeEnd = "ropestart";
+            else
+            {
+                ropeEnd = "ropestart";
+            }
 
             currentModel = selectedElements;
         }
@@ -194,6 +197,7 @@ namespace ImmersiveRope.Content
             FiberAmount = tree.GetAsInt("fiberAmount");
             Stage = tree.GetAsInt("stage");
             ropeId = tree.GetAsInt("ropeId");
+            updateModel();
         }
 
         public override void ToTreeAttributes(ITreeAttribute tree)
