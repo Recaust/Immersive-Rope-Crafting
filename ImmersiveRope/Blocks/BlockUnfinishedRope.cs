@@ -44,7 +44,7 @@ namespace ImmersiveRope.Content
                     if (stacklist == null)
                         continue;
                     else
-                        stack = stacklist.PopOne();
+                        stack = stacklist.PopFirst();
                     fiberlist.Add(stack);
                 }
 
