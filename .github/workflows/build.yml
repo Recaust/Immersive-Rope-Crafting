@@ -1,0 +1,34 @@
+name: Build Mod
+on: workflow_dispatch
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+          
+      - name: Download Vintage Story 1.23.0-pre.3
+        run: |
+          mkdir -p vs
+          URL=$(curl -fsSL "https://info.vintagestory.at/v1dot23" | grep -oE 'https://[^"]+server[^"]+1\.23\.0-pre\.3\.tar\.gz' | head -n 1)
+          echo "Downloading: $URL"
+          curl -fL "$URL" -o vs.tar.gz
+          tar -xzf vs.tar.gz -C vs
+          ls -la vs/VintagestoryAPI.dll
+
+
+      - name: Build
+        env:
+          VINTAGE_STORY: ${{ github.workspace }}/vs
+        run: dotnet run --project ./CakeBuild/CakeBuild.csproj -- --configuration=Release
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ImmersiveRope-1.23.0-pre.3
+          path: Releases/*.zip
