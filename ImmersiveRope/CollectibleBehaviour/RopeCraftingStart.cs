@@ -46,7 +46,7 @@ namespace ImmersiveRope.CollectibleBehaviour
                 if (stacklist == null)
                     continue;
                 else
-                    stack = stacklist.PopOne();
+                    stack = stacklist.PopFirst();
                 fiberList.Add(stack);
             }
 
