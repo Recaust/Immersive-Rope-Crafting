@@ -1,4 +1,4 @@
-﻿using ImmersiveRope.Config;
+using ImmersiveRope.Config;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,12 +15,11 @@ using Vintagestory.GameContent;
 
 namespace ImmersiveRope.Content
 {
-    
     public class BlockEntityUnfinishedRope : BlockEntity
     {
         SpinLock manualRopelock = new();
         bool locktaken;
-        
+
         public string RockType = "granite";
         private int fiberAmount = 0;
         private int stage = 0;
@@ -31,6 +30,7 @@ namespace ImmersiveRope.Content
         private string ropeEnd;
         public ClothSystem rope;
         private int ropeId = -1;
+
         public int Stage
         {
             get => stage;
@@ -42,22 +42,24 @@ namespace ImmersiveRope.Content
                 stage = value;
             }
         }
+
         public int FiberAmount
         {
             get => fiberAmount;
             set
             {
                 if (value < 0) value = 0;
-                else if (value > 32) value = 32;
                 fiberAmount = value;
             }
         }
+
         public override void Initialize(ICoreAPI api)
         {
             base.Initialize(api);
             updateModel();
             getorCreateClothRope(api);
         }
+
         private void updateModel()
         {
             string[] selectedElements = new string[(Stage * fiberPerSection) + 1];
@@ -74,31 +76,22 @@ namespace ImmersiveRope.Content
             ropeEnd = "ropestart";
 
             currentModel = selectedElements;
-
-            
         }
 
         public void TryAddingFiber(IPlayer player, IWorldAccessor world, BlockPos pos, int fiberMult)
         {
             if (world.Side == EnumAppSide.Client) return;
-            int fiberLimit = 32 - (fiberPerSection * Stage);
-            int itemAmount = 1;
 
-            if (FiberAmount < fiberLimit) 
-            {
-                int missingStages = ImmersiveRopeModSystem.config.TotalSectionsPerRope - Stage;
+            int itemAmount = player.Entity.Controls.CtrlKey
+                ? Math.Min(5, player.InventoryManager.ActiveHotbarSlot.StackSize)
+                : 1;
 
-                if (player.Entity.Controls.CtrlKey)
-                {
-                    if (missingStages >= 5 * fiberMult) itemAmount = 5;
-                    else itemAmount = (missingStages % fiberMult) + 1;
-                }
+            if (itemAmount <= 0) return;
 
-                player.InventoryManager.ActiveHotbarSlot.TakeOut(itemAmount);
-                player.InventoryManager.ActiveHotbarSlot.MarkDirty();
-                FiberAmount = Math.Min(fiberLimit, FiberAmount + (itemAmount * fiberMult));
-                world.BlockAccessor.MarkBlockEntityDirty(pos);
-            }
+            player.InventoryManager.ActiveHotbarSlot.TakeOut(itemAmount);
+            player.InventoryManager.ActiveHotbarSlot.MarkDirty();
+            FiberAmount += itemAmount * fiberMult;
+            world.BlockAccessor.MarkBlockEntityDirty(pos);
         }
 
         public void TryBradingRope(IPlayer player, IWorldAccessor world, BlockPos pos)
@@ -109,26 +102,27 @@ namespace ImmersiveRope.Content
             {
                 Stage++;
                 FiberAmount -= fiberPerSection;
-                
+
                 updateModel();
                 world.BlockAccessor.MarkBlockEntityDirty(pos);
                 world.BlockAccessor.MarkBlockDirty(pos);
             }
             if (Stage == ImmersiveRopeModSystem.config.TotalSectionsPerRope)
-            { 
+            {
                 var rope = world.GetItem(AssetLocation.Create("game:rope"));
                 world.SpawnItemEntity(new ItemStack(rope, 1), pos);
 
-                Stage = 0; FiberAmount = 0;
+                Stage = 0;
                 updateModel();
 
                 world.BlockAccessor.MarkBlockEntityDirty(pos);
                 world.BlockAccessor.MarkBlockDirty(pos);
             }
         }
+
         public override void GetBlockInfo(IPlayer forPlayer, StringBuilder dsc)
         {
-            dsc.AppendLine("Available Fiber: " + FiberAmount + $"/{32 - (32/ImmersiveRopeModSystem.config.TotalSectionsPerRope)*Stage}");
+            dsc.AppendLine("Available Fiber: " + FiberAmount);
             dsc.AppendLine("Work Done: " + Stage + $"/{ImmersiveRopeModSystem.config.TotalSectionsPerRope}");
 
             base.GetBlockInfo(forPlayer, dsc);
@@ -144,7 +138,6 @@ namespace ImmersiveRope.Content
             Shape shape = capi.TesselatorManager.GetCachedShape(Block.Shape.Base);
             tessThreadTesselator.TesselateShape(Block, shape, out meshData, Block.Shape.RotateXYZCopy, null, currentModel);
             mesher.AddMeshData(meshData);
-
 
             manualRopelock.Exit();
             locktaken = false;
@@ -193,6 +186,7 @@ namespace ImmersiveRope.Content
 
             rope.LastPoint.PinTo(player.Entity, Vec3f.Zero);
         }
+
         public override void FromTreeAttributes(ITreeAttribute tree, IWorldAccessor worldAccessForResolve)
         {
             base.FromTreeAttributes(tree, worldAccessForResolve);
@@ -200,7 +194,6 @@ namespace ImmersiveRope.Content
             FiberAmount = tree.GetAsInt("fiberAmount");
             Stage = tree.GetAsInt("stage");
             ropeId = tree.GetAsInt("ropeId");
-            
         }
 
         public override void ToTreeAttributes(ITreeAttribute tree)
